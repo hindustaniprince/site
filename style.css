@@ -2028,6 +2028,78 @@ main {
     line-height: 1.7;
 }
 
+/* SOULFUL THOUGHT SWITCHER (SUKIE SECTION) */
+.sukie-quote-switcher {
+    margin-top: 25px;
+    padding: 24px 28px;
+    border-radius: 22px;
+    border: 1px solid var(--surface-border);
+    background: var(--sukie-card-bg);
+    box-shadow: var(--surface-shadow);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sukie-quote-switcher:hover {
+    border-color: var(--surface-hover-border);
+    box-shadow: var(--surface-hover-shadow);
+}
+
+.sukie-qs-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.sukie-qs-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 50px;
+    background: var(--sukie-badge-bg);
+    border: 1px solid rgba(236, 72, 153, 0.24);
+    color: var(--sukie-badge-text);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.sukie-next-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border-radius: 10px;
+    border: 1px solid var(--control-border);
+    background: var(--control-bg);
+    color: var(--text-strong);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.sukie-next-btn:hover {
+    border-color: var(--surface-hover-border);
+    background: var(--control-hover-bg);
+    transform: translateY(-2px);
+}
+
+.sukie-next-btn:focus-visible {
+    outline: 2px solid var(--accent-purple);
+    outline-offset: 3px;
+}
+
+.sukie-qs-text {
+    color: var(--text-strong);
+    font-size: 15px;
+    line-height: 1.75;
+    font-style: italic;
+}
+
 /* SUKIE FEATURED TELEGRAM CHANNEL CARD (100% UNIFIED THEME + COMPACT MOBILE) */
 .sukie-channel-card {
     position: relative;
@@ -3356,6 +3428,10 @@ footer {
         padding: 24px;
     }
 
+    .sukie-quote-switcher {
+        padding: 22px;
+    }
+
     .sukie-channel-card {
         padding: 22px;
         gap: 16px;
@@ -3538,7 +3614,8 @@ footer {
 
     .about-main,
     .memory-main-card,
-    .sukie-main-card {
+    .sukie-main-card,
+    .sukie-quote-switcher {
         padding: 20px;
     }
 
@@ -3634,6 +3711,7 @@ footer {
     .mahila-mitra-photo-card:hover,
     .mahila-mitra-photo-card:hover .sukie-photo-wrap img,
     .sukie-trait-card:hover,
+    .sukie-next-btn:hover,
     .sukie-channel-card:hover,
     .sukie-channel-card:hover .sukie-channel-emblem,
     .sukie-channel-card:hover .sukie-channel-cta,
