@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+    
 
 <head>
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KHDCL7CZ"></script>
@@ -8,7 +9,7 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-
+    
     <meta charset="UTF-8">
     <meta name="google-site-verification" content="UURTviKOk7X_j5HBLLfgpq489y63AoBgHGwP3OXF6GQ" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -625,8 +626,6 @@
 
         </section>
 
-
-
         <!-- =========================
              SKILLS / INTERESTS
         ========================= -->
@@ -1065,8 +1064,26 @@
 
             </div>
 
+            <!-- SOULFUL THOUGHT SWITCHER (~THE SOUL TRUTH) -->
+            <div class="sukie-quote-switcher reveal-on-scroll" id="sukieQuoteSwitcher">
+                <div class="sukie-qs-top">
+                    <span class="sukie-qs-badge">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                        <span id="sukieQuoteTag">SOULFUL WISDOM</span>
+                    </span>
+                    <button type="button" class="sukie-next-btn" id="sukieNextQuoteBtn" aria-label="Next soulful thought">
+                        Next Thought
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </div>
+                <p class="sukie-qs-text" id="sukieQuoteText">
+                    “Some souls don't need loud words to leave an impact — their quiet kindness and honest thoughts stay with you forever. ✨”
+                </p>
+            </div>
+
             <!-- PART 2: SUKIE'S FEATURED TELEGRAM CHANNEL CARD -->
-            <a href="https://t.me/thesoultruth"
+            <a href="https://telegram.me/thesoultruth"
+                data-tg-domain="thesoultruth"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="sukie-channel-card reveal-on-scroll"
@@ -1125,8 +1142,6 @@
 
         </section>
 
-
-
         <!-- =========================
              SOCIAL
         ========================= -->
@@ -1161,7 +1176,8 @@
                     <div class="social-grid">
 
                         <!-- TELEGRAM -->
-                        <a href="https://t.me/its_hindustaniprince"
+                        <a href="https://telegram.me/its_hindustaniprince"
+                            data-tg-domain="its_hindustaniprince"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="social-card telegram reveal-on-scroll">
@@ -1843,6 +1859,57 @@
                 }
             });
         }
+
+        /* =========================
+           9. SOULFUL THOUGHT SWITCHER (SUKIE SECTION)
+        ========================= */
+        const sukieQuotes = [{"tag": "SOULFUL WISDOM", "text": "Some souls don't need loud words to leave an impact — their quiet kindness and honest thoughts stay with you forever. ✨"}, {"tag": "TRUTH & DEPTH", "text": "Real wisdom isn't about knowing everything; it's about feeling deeply, staying humble, and choosing grace even on hard days. 🤎"}, {"tag": "POSITIVE VIBES", "text": "A pure heart and a thoughtful mind can turn even an ordinary moment into a memory worth keeping for a lifetime. 🌺"}, {"tag": "WORDS THAT HEAL", "text": "When words come from genuine observation and a kind heart, they don't just get read — they heal, guide, and inspire. 💫"}, {"tag": "ALWAYS SHINE", "text": "Never dim your light to fit into a crowded room; the right people will always recognize the warmth you bring. ♡"}];
+        let currentSukieQuoteIdx = 0;
+        const sukieQuoteTag = document.getElementById("sukieQuoteTag");
+        const sukieQuoteText = document.getElementById("sukieQuoteText");
+        const sukieNextQuoteBtn = document.getElementById("sukieNextQuoteBtn");
+
+        if (sukieNextQuoteBtn && sukieQuoteTag && sukieQuoteText) {
+            sukieNextQuoteBtn.addEventListener("click", () => {
+                currentSukieQuoteIdx = (currentSukieQuoteIdx + 1) % sukieQuotes.length;
+                const item = sukieQuotes[currentSukieQuoteIdx];
+                sukieQuoteTag.textContent = item.tag;
+                sukieQuoteText.textContent = "“" + item.text + "”";
+            });
+        }
+
+        /* =========================
+           10. DIRECT TELEGRAM APP OPENER (BYPASSES ISP t.me BLOCKS)
+        ========================= */
+        document.querySelectorAll("a[data-tg-domain]").forEach((link) => {
+            link.addEventListener("click", (event) => {
+                const domain = link.getAttribute("data-tg-domain");
+                if (!domain) return;
+
+                const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+                if (!isMobile) return;
+
+                event.preventDefault();
+                const fallbackUrl = link.getAttribute("href");
+                let appOpened = false;
+
+                const handleVisibility = () => {
+                    if (document.hidden) {
+                        appOpened = true;
+                    }
+                };
+                document.addEventListener("visibilitychange", handleVisibility, { once: true });
+
+                window.location.href = `tg://resolve?domain=${encodeURIComponent(domain)}`;
+
+                setTimeout(() => {
+                    document.removeEventListener("visibilitychange", handleVisibility);
+                    if (!appOpened && !document.hidden && fallbackUrl) {
+                        window.open(fallbackUrl, "_blank", "noopener,noreferrer");
+                    }
+                }, 1400);
+            });
+        });
     </script>
 
 </body>
